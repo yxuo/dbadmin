@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.1.1] - 2027-01-01
+
+### Fixed
+
+- MCP server startup when running outside the VS Code Extension Host, by avoiding the runtime import of the `vscode` module in shared SQLite logging code
+
 ## [1.1.0] - 2026-11-24
 
 ### Added

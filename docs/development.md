@@ -21,6 +21,8 @@ Watch mode: `npm run watch`.
 
 ## 3 Package a VSIX
 
+> Note: v 1.1.0 is just an example. Replace it with the actual version you are packaging.
+
 ```bash
 npx @vscode/vsce package --out dbadmin-1.0.0.vsix
 ```

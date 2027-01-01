@@ -1,13 +1,14 @@
-import * as vscode from "vscode";
+import type { ExtensionContext, OutputChannel } from "vscode";
 
 const CHANNEL_NAME = "DBAdmin";
 
-let channel: vscode.OutputChannel | undefined;
+let channel: OutputChannel | undefined;
 
 export function initDbAdminOutput(
-  context: vscode.ExtensionContext,
-): vscode.OutputChannel {
+  context: ExtensionContext,
+): OutputChannel {
   if (!channel) {
+    const vscode = require("vscode") as typeof import("vscode");
     channel = vscode.window.createOutputChannel(CHANNEL_NAME);
   }
   context.subscriptions.push(channel);

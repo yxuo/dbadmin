@@ -9,6 +9,8 @@ import { SqliteEngine } from "../engines/sqliteEngine";
 import { loadMcpRuntimeConfig } from "./config";
 import { registerDbAdminTools } from "./tools";
 
+const { version } = require("../../package.json") as { version: string };
+
 async function main(): Promise<void> {
   initMcpLocale();
   const config = await loadMcpRuntimeConfig();
@@ -21,7 +23,7 @@ async function main(): Promise<void> {
 
   const server = new McpServer({
     name: "dbadmin",
-    version: "1.1.0",
+    version,
   });
 
   registerDbAdminTools(server, store, database, config);
